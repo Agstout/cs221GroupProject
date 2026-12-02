@@ -2,6 +2,7 @@ const generateBtn = document.getElementById("generateBtn");
 const colorGrid = document.getElementById("colorGrid");
 const themeBtn = document.getElementById("themeBtn");
 
+<<<<<<< HEAD
 const decreaseBtn = document.getElementById("decreaseBtn");
 const increaseBtn = document.getElementById("increaseBtn");
 const paletteSizeDisplay = document.getElementById("paletteSize");
@@ -38,15 +39,31 @@ async function getColorInfo(color, rgbValue, colorName) {
     }
 }
 
+=======
+// Generate a random HEX color
+function generateRandomColor() {
+    const randomColor = Math.floor(
+        Math.random() * 16777215
+    ).toString(16);
+    return "#" + randomColor.padStart(6, "0");
+}
+
+>>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
 // Generate the color palette
 function generatePalette() {
     // Clear previous colors
     colorGrid.innerHTML = "";
 
+<<<<<<< HEAD
     // Generate colors based on selected palette size
     for (let i = 0; i < paletteSize; i++) {
         const color = generateRandomColor();
 
+=======
+    // Generate 8 random colors
+    for (let i = 0; i < 8; i++) {
+        const color = generateRandomColor();
+>>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
         // Color card
         const colorCard = document.createElement("div");
         colorCard.classList.add("color-card");
@@ -55,6 +72,7 @@ function generatePalette() {
         const colorBox = document.createElement("div");
 
         colorBox.style.backgroundColor = color;
+<<<<<<< HEAD
         colorBox.style.height = "150px";
         colorBox.style.width = "90%";
         colorBox.style.flexShrink = "0";
@@ -120,6 +138,25 @@ if (increaseBtn) {
     });
 }
 
+=======
+        colorBox.style.height = "180px";
+        colorBox.style.width = "90%";
+        colorBox.style.borderRadius = "12px 12px 0 0";
+
+        // HEX code label
+        const colorCode = document.createElement("span");
+
+        colorCode.classList.add("color-code");
+        colorCode.textContent = color;
+
+        colorCard.appendChild(colorBox);
+        colorCard.appendChild(colorCode);
+
+        colorGrid.appendChild(colorCard);
+    }
+}
+
+>>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
 // Generate button
 if (generateBtn) {
     generateBtn.addEventListener("click", generatePalette);
