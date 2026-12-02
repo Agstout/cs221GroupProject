@@ -54,7 +54,6 @@ body {
     cursor: pointer;
 }
 
-<<<<<<< HEAD
 .nav-links .nav-button {
     border: 1px solid #323232;
     border-radius: 6px;
@@ -70,8 +69,6 @@ body {
     color: #323232;
 }
 
-=======
->>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
 main {
     max-width: 1200px;
     width: 100%;
@@ -147,20 +144,15 @@ main {
 .color-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-<<<<<<< HEAD
     gap: 15px;
     max-width: 1000px;
     margin: 0 auto;
-=======
-    gap: 20px;
->>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
 }
 
 .color-card {
     display: flex;
     flex-direction: column;
     align-items: center;
-<<<<<<< HEAD
     aspect-ratio: 1 / 1;
     border-radius: 12px;
     overflow: hidden;
@@ -178,25 +170,10 @@ main {
     flex: 1;
     padding: 10px 15px;
     text-align: left;
-=======
-    height: auto;
-    border-radius: 12px;
-    gap: 0;
-}
-
-.color-code {
-    display: block;
-    background-color: #ffffff;
-    color: #1e1e1e;
-    width: 90%;
-    padding: 12px;
-    text-align: center;
->>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
     font-weight: bold;
     border-radius: 0 0 12px 12px;
 }
 
-<<<<<<< HEAD
 .hex-code {
     font-size: 16px;
     font-weight: bold;
@@ -207,8 +184,6 @@ main {
     font-weight: normal;
 }
 
-=======
->>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
 /* Footer */
 footer {
     background-color: #ffffff;
@@ -242,7 +217,6 @@ body.dark-theme #generateBtn {
 body.dark-theme footer {
     background-color: #323232;
     color: #ffffff;
-<<<<<<< HEAD
 }
 
 body.dark-theme .nav-links .nav-button {
@@ -254,6 +228,4 @@ body.dark-theme .nav-links a.active.nav-button {
     border: 1px solid #ffffff;
     background-color: #ffffff;
     color: #323232;
-=======
->>>>>>> 1707ae186e04abcd85a3e278aa546567c8bb77f8
 }
