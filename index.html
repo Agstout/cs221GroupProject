@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles.css">
+        <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-theme");
+        }
+        </script>
+        <!-- Placeholder text, will add favicon later -->
+        <title>Random Color Generator</title>
+    </head>
+
+    <body>
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    Random Color Generator
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Generator</a>
+                    <a href="library.html">My Library</a>
+                    <button id="themeBtn">Theme</button> <!-- Placeholder text, will replace with icon -->
+                    <a href="account.html">Sign In</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Generator Section -->
+            <section class="generator-container">
+                <div class="generator-text">
+                    <h1>Generate a Palette</h1>
+                    <p>Click generator for new colors. Copy or save them to your library.</p>
+                </div>
+
+                <div class="generator-controls">
+                    <div class="palette-size">
+                        <p>Palette size</p>
+
+                        <div class="size-controls">
+                            <button>-</button>
+                            <span>8</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn">
+                        Generate
+                    </button>
+                </div>
+            </section>
+
+            <!-- Color Palette Grid -->
+            <section class="color-grid" id="colorGrid">
+                <!-- WIP -->
+            </section>
+        </main>
+
+        <footer>
+            <p>© Arthur Nguyen, Ashton Stout, Dez Williams. All rights reserved.</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
