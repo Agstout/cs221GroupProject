@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles.css">
+        <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-theme");
+        }
+        </script>
+        <!-- Placeholder text, will add favicon later -->
+        <title>Random Color Generator</title>
+    </head>
+
+    <body>
+        <header>
+            <nav class="navbar">
+                <div class="logo">Random Color Generator</div>
+
+                <div class="nav-links">
+                    <a href="index.html">Display</a>
+                    <a href="library.html">My Library</a>
+                    <button id="themeBtn" class="nav-button">Theme</button> <!-- Placeholder text, will replace with icon -->
+                    <a href="account.html" class="nav-button active">Sign In</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <h1>Sign In</h1>
+        </main>
+
+        <footer>
+            <p>© Arthur Nguyen, Ashton Stout, Dez Williams. All rights reserved.</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
