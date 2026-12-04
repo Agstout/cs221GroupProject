@@ -21,17 +21,14 @@ async function getColorInfo(color, rgbValue, colorName) {
         const response = await fetch(
             `https://www.thecolorapi.com/id?hex=${color.replace("#", "")}`
         );
-
         if (!response.ok) {
             throw new Error("API request failed");
         }
-
         const data = await response.json();
-
         rgbValue.textContent = data.rgb.value;
         colorName.textContent = data.name.value;
-
-    } catch (error) {
+    }
+    catch (error) {
         console.log("Error getting color information:", error);
         rgbValue.textContent = "RGB Unavailable";
         colorName.textContent = "Name Unavailable";
@@ -53,7 +50,6 @@ function generatePalette() {
 
         // Color box
         const colorBox = document.createElement("div");
-
         colorBox.style.backgroundColor = color;
         colorBox.style.height = "150px";
         colorBox.style.width = "90%";
@@ -101,7 +97,6 @@ function updatePaletteSize() {
 
 if (decreaseBtn) {
     decreaseBtn.addEventListener("click", function() {
-
         if (paletteSize > 1) {
             paletteSize--;
             updatePaletteSize();
@@ -111,10 +106,8 @@ if (decreaseBtn) {
 
 if (increaseBtn) {
     increaseBtn.addEventListener("click", function() {
-
         if (paletteSize < 8) {
             paletteSize++;
-
             updatePaletteSize();
         }
     });

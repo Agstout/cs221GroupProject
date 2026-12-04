@@ -83,7 +83,7 @@ main {
     justify-content: space-between;
     align-items: center;
     background-color: #ffffff;
-    max-width: 850px;
+    max-width: 1000px;
     margin: 0 auto 40px;
     padding: 40px;
     border-radius: 15px;
@@ -96,7 +96,6 @@ main {
 
 .generator-text p {
     font-size: 16px;
-    color: #666;
 }
 
 .generator-controls {
