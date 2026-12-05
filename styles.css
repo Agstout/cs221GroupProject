@@ -171,6 +171,8 @@ main {
     text-align: left;
     font-weight: bold;
     border-radius: 0 0 12px 12px;
+    /* added relative positioning for star icon alignment */
+    position: relative;
 }
 
 .hex-code {
@@ -227,4 +229,57 @@ body.dark-theme .nav-links a.active.nav-button {
     border: 1px solid #ffffff;
     background-color: #ffffff;
     color: #323232;
+}
+
+/* added library and bookmark styles */
+.bookmark-btn {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: #ededed;
+    color: #323232;
+    border: 1px solid #323232;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bookmark-btn.saved {
+    background-color: #323232;
+    color: #ffffff;
+}
+
+.remove-btn {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: #ffffff;
+    color: #b00020;
+    border: 1px solid #b00020;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Added star bookmark icon and clear all button styles */
+.star-bookmark-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: #323232;
+    padding: 2px;
+}
+
+.clear-all-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #b00020;
+    border: 1px solid #b00020;
+    border-radius: 6px;
+    cursor: pointer;
 }

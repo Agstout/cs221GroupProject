@@ -80,6 +80,20 @@ function generatePalette() {
         colorCode.appendChild(rgbValue);
         colorCode.appendChild(colorName);
 
+        // Added star bookmark button aligned to right of color tab
+        const bookmarkBtn = document.createElement("button");
+        bookmarkBtn.classList.add("bookmark-btn", "star-bookmark-btn");
+        if (isColorSaved(color)) {
+            bookmarkBtn.textContent = "★";
+            bookmarkBtn.classList.add("saved");
+        } else {
+            bookmarkBtn.textContent = "☆";
+        }
+        bookmarkBtn.addEventListener("click", function() {
+            toggleSavedColor(color, rgbValue.textContent, colorName.textContent, bookmarkBtn);
+        });
+        colorCode.appendChild(bookmarkBtn);
+
         // Color card
         colorCard.appendChild(colorBox);
         colorCard.appendChild(colorCode);
@@ -139,4 +153,156 @@ if (themeBtn) {
 // Generate palette when site loads
 if (colorGrid) {
     generatePalette();
+}
+
+// Added color library functionality
+const libraryGrid = document.getElementById("libraryGrid");
+const emptyLibraryMsg = document.getElementById("emptyLibraryMsg");
+
+function getSavedColors() {
+    let savedColors = localStorage.getItem("savedColors");
+    if (savedColors) {
+        return JSON.parse(savedColors);
+    } else {
+        return [];
+    }
+}
+
+function isColorSaved(hexString) {
+    let savedColors = getSavedColors();
+    for (let i = 0; i < savedColors.length; i++) {
+        if (savedColors[i].hex === hexString) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function toggleSavedColor(hexString, rgbString, nameString, buttonElement) {
+    let savedColors = getSavedColors();
+    let foundIndex = -1;
+
+    for (let i = 0; i < savedColors.length; i++) {
+        if (savedColors[i].hex === hexString) {
+            foundIndex = i;
+            break;
+        }
+    }
+
+    if (foundIndex !== -1) {
+        savedColors.splice(foundIndex, 1);
+        buttonElement.textContent = "☆";
+        buttonElement.classList.remove("saved");
+    } else {
+        let newColorObj = {
+            hex: hexString,
+            rgb: rgbString,
+            name: nameString
+        };
+        savedColors.push(newColorObj);
+        buttonElement.textContent = "★";
+        buttonElement.classList.add("saved");
+    }
+
+    localStorage.setItem("savedColors", JSON.stringify(savedColors));
+}
+
+function removeSavedColor(hexString) {
+    let savedColors = getSavedColors();
+    let updatedColors = [];
+
+    for (let i = 0; i < savedColors.length; i++) {
+        if (savedColors[i].hex !== hexString) {
+            updatedColors.push(savedColors[i]);
+        }
+    }
+
+    localStorage.setItem("savedColors", JSON.stringify(updatedColors));
+    displayLibraryColors();
+}
+
+function displayLibraryColors() {
+    if (!libraryGrid) {
+        return;
+    }
+
+    libraryGrid.innerHTML = "";
+    let savedColors = getSavedColors();
+
+    if (savedColors.length === 0) {
+        if (emptyLibraryMsg) {
+            emptyLibraryMsg.textContent = "No saved colors yet. Go to Display to bookmark colors!";
+        }
+        return;
+    }
+
+    if (emptyLibraryMsg) {
+        emptyLibraryMsg.textContent = "";
+    }
+
+    for (let i = 0; i < savedColors.length; i++) {
+        let currentColor = savedColors[i];
+
+        let libraryCard = document.createElement("div");
+        libraryCard.classList.add("color-card");
+
+        let libraryBox = document.createElement("div");
+        libraryBox.style.backgroundColor = currentColor.hex;
+        libraryBox.style.height = "150px";
+        libraryBox.style.width = "90%";
+        libraryBox.style.flexShrink = "0";
+        libraryBox.style.borderRadius = "12px 12px 0 0";
+
+        let libraryCode = document.createElement("div");
+        libraryCode.classList.add("color-code");
+
+        let libraryHex = document.createElement("span");
+        libraryHex.classList.add("hex-code");
+        libraryHex.textContent = currentColor.hex;
+
+        let libraryRgb = document.createElement("span");
+        libraryRgb.classList.add("rgb-value");
+        libraryRgb.textContent = currentColor.rgb;
+
+        let libraryName = document.createElement("span");
+        libraryName.classList.add("color-name");
+        libraryName.textContent = currentColor.name;
+
+        // Removed old removeBtn element from library cards
+        libraryCode.appendChild(libraryHex);
+        libraryCode.appendChild(libraryRgb);
+        libraryCode.appendChild(libraryName);
+
+        // Added right-aligned star button matching generated color cards
+        let libraryStarBtn = document.createElement("button");
+        libraryStarBtn.classList.add("bookmark-btn", "star-bookmark-btn", "saved");
+        libraryStarBtn.textContent = "★";
+        libraryStarBtn.addEventListener("click", function() {
+            removeSavedColor(currentColor.hex);
+        });
+        libraryCode.appendChild(libraryStarBtn);
+
+        libraryCard.appendChild(libraryBox);
+        libraryCard.appendChild(libraryCode);
+        libraryGrid.appendChild(libraryCard);
+    }
+}
+
+if (libraryGrid) {
+    displayLibraryColors();
+}
+
+// Added remove all saved colors functionality
+const clearAllBtn = document.getElementById("clearAllBtn");
+
+function removeAllSavedColors() {
+    let emptyList = [];
+    localStorage.setItem("savedColors", JSON.stringify(emptyList));
+    displayLibraryColors();
+}
+
+if (clearAllBtn) {
+    clearAllBtn.addEventListener("click", function() {
+        removeAllSavedColors();
+    });
 }
