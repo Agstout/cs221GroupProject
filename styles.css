@@ -313,7 +313,11 @@ html.dark-theme .nav-links a.active.nav-button {
 .star-bookmark-btn {
     position: absolute;
     right: 12px;
+<<<<<<< HEAD
     top: 20%;
+=======
+    top: 50%;
+>>>>>>> 71c8625dcafcfb0539b7c4973748ad9edf032d96
     transform: translateY(-50%);
     background: transparent;
     border: none;
@@ -322,6 +326,7 @@ html.dark-theme .nav-links a.active.nav-button {
     cursor: pointer;
     color: #323232;
     padding: 2px;
+<<<<<<< HEAD
     transition: transform 0.2s ease;
 }
 
@@ -331,6 +336,8 @@ html.dark-theme .nav-links a.active.nav-button {
 
 .star-bookmark-btn:active {
     transform: translateY(-50%) scale(0.95);
+=======
+>>>>>>> 71c8625dcafcfb0539b7c4973748ad9edf032d96
 }
 
 .clear-all-btn {
@@ -341,6 +348,7 @@ html.dark-theme .nav-links a.active.nav-button {
     border: 1px solid #b00020;
     border-radius: 6px;
     cursor: pointer;
+<<<<<<< HEAD
 }
 
 /* Copy button */
@@ -368,4 +376,6 @@ html.dark-theme .nav-links a.active.nav-button {
 
 .copy-btn:active {
     transform: translateY(-50%) scale(0.95);
+=======
+>>>>>>> 71c8625dcafcfb0539b7c4973748ad9edf032d96
 }
