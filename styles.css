@@ -18,8 +18,22 @@ body {
     transition: 0.25s;
 }
 
-/* Navigation Bar */
-.navbar {
+/* Header Bar */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -27,12 +41,6 @@ body {
     background-color: #ffffff;
     position: sticky;
     top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 22px;
-    font-weight: bold;
 }
 
 .nav-links {
@@ -45,6 +53,9 @@ body {
     text-decoration: none;
     color: inherit;
     font-size: 16px;
+    padding: 8px 15px;
+    border-radius: 6px;
+    box-sizing: border-box;
 }
 
 .nav-links button {
@@ -67,6 +78,19 @@ body {
     padding: 8px 15px;
     border-radius: 6px;
     color: #323232;
+}
+
+#themeBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+#themeIcon {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
 }
 
 main {
@@ -96,6 +120,7 @@ main {
 
 .generator-text p {
     font-size: 16px;
+    color: #323232
 }
 
 .generator-controls {
@@ -124,19 +149,39 @@ main {
     font-size: 18px;
 }
 
+.size-controls button {
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.size-controls button:hover {
+    transform: scale(1.1);
+}
+
+.size-controls button:active {
+    transform: scale(0.95);
+}
+
 /* Generate Button */
 #generateBtn {
-    background-color: #323232;
+    background-color: #1e1e1e;
     color: #ffffff;
     border: none;
     border-radius: 8px;
     padding: 13px 25px;
     font-size: 16px;
     cursor: pointer;
+    transition: transform 0.25s ease;
 }
 
 #generateBtn:hover {
     background-color: #323232;
+    transform: scale(1.05);
+}
+
+#generateBtn:active {
+    transform: scale(0.95);
 }
 
 /* Color Grid */
@@ -155,6 +200,11 @@ main {
     aspect-ratio: 1 / 1;
     border-radius: 12px;
     overflow: hidden;
+    transition: transform 0.25s ease;
+}
+
+.color-card:hover {
+    transform: scale(1.05);
 }
 
 .color-code {
@@ -171,6 +221,8 @@ main {
     text-align: left;
     font-weight: bold;
     border-radius: 0 0 12px 12px;
+    /* added relative positioning for star icon alignment */
+    position: relative;
 }
 
 .hex-code {
@@ -194,37 +246,126 @@ footer {
 }
 
 /* Dark Theme */
-body.dark-theme {
+html.dark-theme body {
     background-color: #1e1e1e;
     color: #ffffff;
 }
 
-body.dark-theme .navbar,
-body.dark-theme .generator-container {
+html.dark-theme .header,
+html.dark-theme .generator-container {
     background-color: #323232;
 }
 
-body.dark-theme .generator-text p {
-    color: #ededed;
+html.dark-theme .generator-text p {
+    color: #ffffff;
 }
 
-body.dark-theme #generateBtn {
+html.dark-theme #generateBtn {
     background-color: #ffffff;
     color: #2d2d2d;
 }
 
-body.dark-theme footer {
+html.dark-theme footer {
     background-color: #323232;
     color: #ffffff;
 }
 
-body.dark-theme .nav-links .nav-button {
+html.dark-theme .nav-links .nav-button {
     border: 1px solid #ffffff;
     color: #ffffff;
 }
 
-body.dark-theme .nav-links a.active.nav-button {
+html.dark-theme .nav-links a.active.nav-button {
     border: 1px solid #ffffff;
     background-color: #ffffff;
     color: #323232;
+}
+
+/* added library and bookmark styles */
+.bookmark-btn {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: #ededed;
+    color: #323232;
+    border: 1px solid #323232;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bookmark-btn.saved {
+    background-color: #323232;
+    color: #ffffff;
+}
+
+.remove-btn {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: #ffffff;
+    color: #b00020;
+    border: 1px solid #b00020;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Added star bookmark icon and clear all button styles */
+.star-bookmark-btn {
+    position: absolute;
+    right: 12px;
+    top: 20%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: #323232;
+    padding: 2px;
+    transition: transform 0.2s ease;
+}
+
+.star-bookmark-btn:hover {
+    transform: translateY(-50%) scale(1.15);
+}
+
+.star-bookmark-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.clear-all-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #b00020;
+    border: 1px solid #b00020;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Copy button */
+.copy-btn {
+    position: absolute;
+    right: 45px;
+    top: 30%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    transition: transform 0.25s ease;
+}
+
+.copy-btn img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.copy-btn:hover {
+    transform: translateY(-50%) scale(1.15);
+}
+
+.copy-btn:active {
+    transform: translateY(-50%) scale(0.95);
 }
