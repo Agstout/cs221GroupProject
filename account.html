@@ -5,9 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="styles.css">
         <script>
-        if (localStorage.getItem("theme") === "dark") {
-            document.documentElement.classList.add("dark-theme");
-        }
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.classList.add("dark-theme");
+            }
         </script>
         <link rel="icon" type="image/png" href="images/logo.png">
         <title>Random Color Generator</title>
@@ -34,6 +34,23 @@
 
         <main>
             <h1>Sign In</h1>
+            <form id="authentication-form">
+                <label for="userID">UserID</label>
+                <input id="userID" type="text" autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+
+                <button type="submit" id="signInBTN">Sign In</button>
+                <button type="submit" id="signUpBTN">Create Account</button>
+
+                <p id="authMessage" role="alert"></p>
+            </form>
+
+            <div id="signedIn" hidden>
+                <p id="welcomeText"></p>
+                <button type="button" id="signOutBTN">Sign Out</button>
+            </div>
         </main>
 
         <footer>

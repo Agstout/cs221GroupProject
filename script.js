@@ -16,8 +16,8 @@ function generateRandomColor() {
 
 // Copy HEX code
 function copyHex(color) {
-    navigator.clipboard.writeText(color.replace("#", ""));
-    alert("Copied " + color.replace("#", "") + " to clipboard!");
+    navigator.clipboard.writeText(color.toUpperCase());
+    alert("Copied " + color.toUpperCase() + " to clipboard!");
 }
 
 // Get RGB value and color name from The Color API
@@ -31,7 +31,7 @@ async function getColorInfo(color, rgbValue, colorName) {
             throw new Error("API request failed");
         }
         const data = await response.json();
-        rgbValue.textContent = data.rgb.value;
+        rgbValue.textContent = data.rgb.value.replace("rgb(", "RGB (");
         colorName.textContent = data.name.value;
     }
     catch (error) {
@@ -57,7 +57,7 @@ function generatePalette() {
         // Color box
         const colorBox = document.createElement("div");
         colorBox.style.backgroundColor = color;
-        colorBox.style.height = "150px";
+        colorBox.style.height = "130px";
         colorBox.style.width = "90%";
         colorBox.style.flexShrink = "0";
         colorBox.style.borderRadius = "12px 12px 0 0";
@@ -69,7 +69,7 @@ function generatePalette() {
         // HEX code
         const hexCode = document.createElement("span");
         hexCode.classList.add("hex-code");
-        hexCode.textContent = color;
+        hexCode.textContent = color.toUpperCase();
 
         // RGB value
         const rgbValue = document.createElement("span");
@@ -278,9 +278,10 @@ function displayLibraryColors() {
         let libraryCard = document.createElement("div");
         libraryCard.classList.add("color-card");
 
+        // Smaller color box height for library cards
         let libraryBox = document.createElement("div");
         libraryBox.style.backgroundColor = currentColor.hex;
-        libraryBox.style.height = "150px";
+        libraryBox.style.height = "65px";
         libraryBox.style.width = "90%";
         libraryBox.style.flexShrink = "0";
         libraryBox.style.borderRadius = "12px 12px 0 0";
@@ -290,11 +291,11 @@ function displayLibraryColors() {
 
         let libraryHex = document.createElement("span");
         libraryHex.classList.add("hex-code");
-        libraryHex.textContent = currentColor.hex;
+        libraryHex.textContent = currentColor.hex.toUpperCase();
 
         let libraryRgb = document.createElement("span");
         libraryRgb.classList.add("rgb-value");
-        libraryRgb.textContent = currentColor.rgb;
+        libraryRgb.textContent = currentColor.rgb.replace("rgb(", "RGB (");
 
         let libraryName = document.createElement("span");
         libraryName.classList.add("color-name");
@@ -348,4 +349,20 @@ if (clearAllBtn) {
     clearAllBtn.addEventListener("click", function() {
         removeAllSavedColors();
     });
+}
+
+// Set library swatch height
+function setLibraryBoxHeight(boxElement) {
+    let libraryBoxHeight = "65px";
+    boxElement.style.height = libraryBoxHeight;
+}
+
+// Helper to position and space the library copy button below the favorite button
+function updateLibraryCopyBtnLayout() {
+    let copyBtnList = document.querySelectorAll("#libraryGrid .copy-btn");
+    for (let i = 0; i < copyBtnList.length; i++) {
+        copyBtnList[i].style.right = "8px";
+        copyBtnList[i].style.top = "72%";
+        copyBtnList[i].style.transform = "translateY(-50%)";
+    }
 }
