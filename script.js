@@ -86,7 +86,6 @@ function generatePalette() {
         colorCode.appendChild(rgbValue);
         colorCode.appendChild(colorName);
 
-<<<<<<< HEAD
         // Copy button
         const copyBtn = document.createElement("button");
         copyBtn.classList.add("copy-btn");
@@ -97,8 +96,6 @@ function generatePalette() {
         });
         colorCode.appendChild(copyBtn);
 
-=======
->>>>>>> 71c8625dcafcfb0539b7c4973748ad9edf032d96
         // Added star bookmark button aligned to right of color tab
         const bookmarkBtn = document.createElement("button");
         bookmarkBtn.classList.add("bookmark-btn", "star-bookmark-btn");
@@ -308,7 +305,6 @@ function displayLibraryColors() {
         libraryCode.appendChild(libraryRgb);
         libraryCode.appendChild(libraryName);
 
-<<<<<<< HEAD
         // Copy button
         let libraryCopyBtn = document.createElement("button");
         libraryCopyBtn.classList.add("copy-btn");
@@ -320,8 +316,6 @@ function displayLibraryColors() {
 
         libraryCode.appendChild(libraryCopyBtn);
 
-=======
->>>>>>> 71c8625dcafcfb0539b7c4973748ad9edf032d96
         // Added right-aligned star button matching generated color cards
         let libraryStarBtn = document.createElement("button");
         libraryStarBtn.classList.add("bookmark-btn", "star-bookmark-btn", "saved");
