@@ -24,15 +24,15 @@ function saveUsers(users) {
 }
 
 app.use(express.json({ limit: "100kb" }));
-app.use( session({ secret: process.envSESSION_SECRET || crypto.randomBytes(32).toString('hex"),
-resave: false, saveUninitialized: false, cookie: {httpOnly: true. sameSite: "lax", maxAge: 24 * 60 * 60 * 1000},
+app.use( session({ secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
+resave: false, saveUninitialized: false, cookie: {httpOnly: true, sameSite: "lax", maxAge: 24 * 60 * 60 * 1000},
       })
    );
 
 app.use(express.static(path.join(__dirname, "public")));
 
 function requireLogin(req, res, next) {
-  const user = loadUsers().find((u) => u.id === req.session.usersId);
+  const user = loadUsers().find((u) => u.id === req.session.userId);
   if (!user) return res.status(401).json({ error: " User, Please log in."});
   req.user = user;
   next();
@@ -49,9 +49,16 @@ function startSession(req, res, user, status = 200) {
 }
 
 //  Account routes 
+function readCredentials(body) {
+  return {
+    userID: String((body && body.userID) || "").trim(),
+    password: String((body && body.password) || ""),
+  };
+}
+
 app.post("/api/signup", async (req, res) => {
-  const { userID, password } = readCreditials(req.body);
-  if (!/[A-Za-z0-9_]{3,20}$/.test(userID) || password.length < 6) {
+  const { userID, password } = readCredentials(req.body);
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(userID) || password.length < 6) {
     return res.status(400).json({ error: "UserID must be 3-20 letters, numbers, or underscores; password 6+ characters."});
   }
 
@@ -70,7 +77,20 @@ app.post("/api/signup", async (req, res) => {
   startSession(req, res, user, 201);
 });
 
-app.post("/api/me", requireLogin, (req, res) => {
+app.post("/api/login", async (req, res) => {
+  const { userID, password } = readCredentials(req.body);
+  const user = loadUsers().find((u) => sameID(u.userID, userID));
+  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    return res.status(401).json({ error: "Wrong UserID or password." });
+  }
+  startSession(req, res, user);
+});
+
+app.post("/api/logout", (req, res) => {
+  req.session.destroy(() => res.json({ ok: true }));
+});
+
+app.get("/api/me", requireLogin, (req, res) => {
   res.json({ userID: req.user.userID });
 });
 
@@ -96,14 +116,10 @@ app.post("/api/colors", requireLogin, (req, res) => {
   res.status(201).json({ colors});
 });
 
-app.delete('/api/colors/:hex", requireLogin, (req, res) => {
+app.delete("/api/colors/:hex", requireLogin, (req, res) => {
     const hex = "#" + req.params.hex.toLowerCase();
-cpnst colors = updateColors(req.user.id, (list) => list.filter((c) => c !== hex));
+const colors = updateColors(req.user.id, (list) => list.filter((c) => c !== hex));
 res.json({ colors });
 });
 
 app.listen(PORT, () => console.log(`Color Picker currently running through http://localhost:${PORT}`));
-
-  
-    
-  
