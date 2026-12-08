@@ -101,7 +101,7 @@ main {
     flex: 1;
 }
 
-/* Generator */
+/* Index container */
 .generator-container {
     display: flex;
     justify-content: space-between;
@@ -231,8 +231,54 @@ main {
 }
 
 .rgb-value, .color-name {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: normal;
+}
+
+/* Library Container */
+.library-container {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+}
+
+/* Library Header */
+.library-container .generator-text h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.library-container .generator-text p {
+    font-size: 16px;
+    color: #323232;
+}
+
+/* Clear All Button */
+.library-container .clear-all-btn {
+    padding: 13px 25px;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: #b00020;
+    border: 1px solid #b00020;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.library-container .clear-all-btn:hover {
+    transform: scale(1.05);
+}
+
+.library-container .clear-all-btn:active {
+    transform: scale(0.95);
+}
+
+/* Empty Library Message */
+#emptyLibraryMsg {
+    max-width: 1000px;
+    width: 100%;
+    margin: 15px auto 0;
+    padding-left: 15px;
+    font-size: 16px;
 }
 
 /* Footer */
@@ -242,7 +288,7 @@ footer {
     text-align: center;
     padding: 20px;
     margin-top: 10px;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 /* Dark Theme */
@@ -279,6 +325,16 @@ html.dark-theme .nav-links a.active.nav-button {
     border: 1px solid #ffffff;
     background-color: #ffffff;
     color: #323232;
+}
+
+html.dark-theme .library-container .generator-text p {
+    color: #ffffff;
+}
+
+html.dark-theme .library-container .clear-all-btn {
+    background-color: #ffffff;
+    color: #b00020;
+    border-color: #b00020;
 }
 
 /* added library and bookmark styles */
@@ -448,4 +504,342 @@ html.dark-theme .nav-links a.active.nav-button {
 #libraryGrid .copy-btn img {
     width: 13px;
     height: 13px;
+}
+
+/* Tablet Styling */
+@media screen and (max-width: 1024px) {
+    /* Header */
+    .header {
+        padding: 18px 25px;
+    }
+
+    .logo {
+        font-size: 19px;
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    main {
+        max-width: 100%;
+        padding: 0 25px;
+    }
+
+    /* Generator Container */
+    .generator-container {
+        padding: 30px;
+        gap: 20px;
+    }
+
+    .generator-text h1 {
+        font-size: 27px;
+    }
+
+    .generator-text p {
+        font-size: 14px;
+    }
+
+    .generator-controls {
+        gap: 20px;
+    }
+
+    .color-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    .color-card {
+        aspect-ratio: auto;
+    }
+
+    .color-code {
+        flex: none;
+        min-height: 90px;
+        padding: 8px 12px;
+        gap: 4px;
+    }
+
+    .hex-code {
+        font-size: 14px;
+    }
+
+    .rgb-value, .color-name {
+        font-size: 14px;
+    }
+
+     /* Library Color Grid */
+    #libraryGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #libraryGrid .color-card {
+        min-width: 0;
+    }
+
+    #libraryGrid .color-card > div:first-child {
+        height: 125px !important;
+    }
+
+    #libraryGrid .color-code {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    #libraryGrid .hex-code {
+        font-size: 16px;
+    }
+
+    #libraryGrid .rgb-value,
+    #libraryGrid .color-name {
+        font-size: 14px;
+    }
+
+    #libraryGrid .star-bookmark-btn {
+        right: 8px;
+        top: 20%;
+        font-size: 22px;
+    }
+
+    #libraryGrid .copy-btn {
+        right: 45px;
+        top: 30%;
+    }
+
+    #libraryGrid .copy-btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    #emptyLibraryMsg {
+        font-size: 13px;
+        padding: 0 5px;
+    }
+
+    footer {
+        padding: 18px 12px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+}
+
+/* Phone Styling*/
+@media screen and (max-width: 600px) {
+    /* Header */
+    .header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .nav-links .nav-button {
+        padding: 7px 10px;
+    }
+
+    #themeIcon {
+        width: 22px;
+        height: 22px;
+    }
+
+    main {
+        width: 100%;
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+
+    /* Generator Container */
+    .generator-container {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 25px 18px;
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .generator-text h1 {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .generator-text p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .generator-controls {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .palette-size {
+        width: 100%;
+    }
+
+    .size-controls {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .size-controls button {
+        padding: 9px 16px;
+        font-size: 16px;
+    }
+
+    #generateBtn {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* Generated Color Grid */
+    .color-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .color-card {
+        min-width: 0;
+        border-radius: 10px;
+    }
+
+    .color-code {
+        width: 90%;
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .hex-code {
+        font-size: 16px;
+    }
+
+    .rgb-value, .color-name {
+        font-size: 14px;
+    }
+
+    .copy-btn {
+        right: 45px;
+    }
+
+    .copy-btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .star-bookmark-btn {
+        right: 8px;
+        font-size: 22px;
+    }
+
+    /* Library Container */
+    .library-container {
+        gap: 20px;
+        padding: 22px 15px;
+    }
+
+    .library-container .generator-text h1 {
+        font-size: 25px;
+    }
+
+    .library-container .generator-text p {
+        font-size: 14px;
+    }
+
+    .library-container .clear-all-btn {
+        width: 100%;
+        margin-top: 0 !important;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* Library Color Grid */
+    #libraryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #libraryGrid .color-card {
+        min-width: 0;
+    }
+
+    #libraryGrid .color-card > div:first-child {
+        height: 150px !important;
+    }
+
+    #libraryGrid .color-code {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    #libraryGrid .hex-code {
+        font-size: 16px;
+    }
+
+    #libraryGrid .rgb-value,
+    #libraryGrid .color-name {
+        font-size: 14px;
+    }
+
+    #libraryGrid .star-bookmark-btn {
+        right: 8px;
+        top: 20%;
+        font-size: 22px;
+    }
+
+    #libraryGrid .copy-btn {
+        right: 45px;
+        top: 30%;
+    }
+
+    #libraryGrid .copy-btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    #emptyLibraryMsg {
+        font-size: 13px;
+        padding: 0 5px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 18px 12px;
+        font-size: 13px;
+        line-height: 1.5;
+    }
 }

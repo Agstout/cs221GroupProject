@@ -22,7 +22,7 @@
                 </div>
 
                 <div class="nav-links">
-                    <a href="index.html">Display</a>
+                    <a href="index.html">Generator</a>
                     <a href="library.html" class="active">My Library</a>
                     <button id="themeBtn" class="nav-button">
                         <img id="themeIcon" src="images/dark.png" alt="Switch to dark mode">
@@ -32,14 +32,24 @@
             </nav>
         </header>
 
-      <main>
-            <h1>My Library</h1>
-            <!-- Added library grid section -->
+        <main>
+            <!-- Library Section -->
+            <section class="generator-container library-container">
+                <div class="generator-text">
+                    <h1>My Library</h1>
+                    <p>View saved colors here.</p>
+                </div>
+
+                <!-- Added clear all button -->
+                <button id="clearAllBtn" class="clear-all-btn" style="margin-top: 10px;">Clear All</button>
+            </section>
+
+            <!-- Empty Library Message -->
             <p id="emptyLibraryMsg" style="margin-top: 15px;"></p>
-            <!-- Added clear all button -->
-            <button id="clearAllBtn" class="clear-all-btn" style="margin-top: 10px;">Clear All</button>
-            <section class="color-grid" id="libraryGrid" style="margin-top: 25px;">
-                <!-- Saved colors loaded with javascript -->
+
+            <!-- Saved Colors Grid -->
+            <section class="color-grid" id="libraryGrid">
+                <!-- Saved colors loaded with JavaScript -->
             </section>
         </main>
 
