@@ -506,6 +506,127 @@ html.dark-theme .library-container .clear-all-btn {
     width: 13px;
     height: 13px;
 }
+/* =========================
+   ACCOUNT PAGE
+   ========================= */
+
+#authentication-form,
+#signedIn {
+    max-width: 450px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+main h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#authentication-form label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#authentication-form input {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.25s ease;
+}
+
+#authentication-form input:focus {
+    outline: none;
+    border-color: #323232;
+}
+
+#signInBTN,
+#signUpBTN,
+#signOutBTN {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: transform 0.25s ease;
+}
+
+#signInBTN {
+    background-color: #323232;
+    color: white;
+}
+
+#signUpBTN {
+    background-color: #ededed;
+    color: #323232;
+    border: 1px solid #323232;
+}
+
+#signOutBTN {
+    background-color: #b00020;
+    color: white;
+}
+
+#signInBTN:hover,
+#signUpBTN:hover,
+#signOutBTN:hover {
+    transform: scale(1.03);
+}
+
+#signInBTN:active,
+#signUpBTN:active,
+#signOutBTN:active {
+    transform: scale(0.97);
+}
+
+#authMessage {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+#welcomeText {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+/* Account Page Dark Theme */
+
+html.dark-theme #authentication-form,
+html.dark-theme #signedIn {
+    background-color: #323232;
+}
+
+html.dark-theme #authentication-form input {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border-color: #555555;
+}
+
+html.dark-theme #authentication-form label,
+html.dark-theme #welcomeText {
+    color: #ffffff;
+}
+
+html.dark-theme #signInBTN {
+    background-color: #ffffff;
+    color: #323232;
+}
+
+html.dark-theme #signUpBTN {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
 
 /* Tablet Styling */
 @media screen and (max-width: 1024px) {
