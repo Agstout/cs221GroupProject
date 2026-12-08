@@ -1,0 +1,26 @@
+{
+  "name": "cs221groupproject",
+  "version": "1.0.0",
+  "description": "repo for cs 221 group project",
+  "main": "auth.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dwilli32/cs221GroupProject.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dwilli32/cs221GroupProject/issues"
+  },
+  "homepage": "https://github.com/dwilli32/cs221GroupProject#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}
